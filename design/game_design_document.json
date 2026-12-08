@@ -1,0 +1,106 @@
+{
+  "title": "Neon Stack",
+  "language": [
+    "en"
+  ],
+  "hook": "Stack glowing blocks skyward endlessly",
+  "game_overview": "Drop sliding neon blocks onto a towering vertical stack with razor-sharp timing, slicing overhangs and chaining perfect streaks for harmonic rewards.",
+  "artstyle": "cyberpunk-neon",
+  "genre": "arcade",
+  "winning_condition": "Climb as high as possible in an endless high-score run, surpassing your persistent localStorage Best Score and chaining 5-streak Perfect Drops to expand block width.",
+  "losing_condition": "The dropped block misses the top stacked block completely with zero horizontal overlap, triggering the Game Over state.",
+  "player_mode": "single_player",
+  "supported_orientations": [
+    "landscape"
+  ],
+  "input_methods": [
+    "touch",
+    "mouse",
+    "keyboard",
+    "dpad"
+  ],
+  "score_options": {
+    "score_type": "points",
+    "score_order": "higher_is_better"
+  },
+  "low_end_device_support": true,
+  "mobile_playable": true,
+  "tv_playable": true,
+  "content_descriptors": [],
+  "controls": [
+    {
+      "input": "Spacebar / Mouse Click / Touch: Tap anywhere / Gamepad Confirm",
+      "action": "Drop the horizontally sliding block onto the tower stack (also starts gameplay from the Start Overlay)."
+    },
+    {
+      "input": "M Key / Top-Right Audio Icon (Click / Touch: Tap)",
+      "action": "Toggle procedural Web Audio sound effects and ambient synth music on or off."
+    },
+    {
+      "input": "Spacebar / Enter / Play Again Button (Click / Touch: Tap)",
+      "action": "Immediately restart a fresh stacking run from the Game Over overlay."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Touch Controls Plan",
+      "content": "No virtual pad. Tap anywhere on the canvas playfield to drop the active sliding block with zero latency, while tapping the top-right mute icon toggles audio without triggering a block drop. Mouse clicks, Spacebar, and gamepad confirm buttons remain simultaneously active across all screen sizes.",
+      "summary": "Direct single-tap anywhere on the playfield with zero virtual pads."
+    },
+    {
+      "title": "Design Pillars",
+      "content": "1. One-Tap Mastery: Instantaneous, ultra-responsive single-action timing across mouse, keyboard, and touch. 2. Surgical Risk-Reward: Every pixel of overhang is cleanly sliced away, narrowing your landing zone unless mastered via Perfect Drop streaks. 3. Hypnotic Atmospheric Climb: Seamless gradient palette transitions and rising harmonic chimes turn high streaks into an audiovisual flow state.",
+      "summary": "Minimalist clarity, rhythmic precision, and hypnotic vertical progression."
+    },
+    {
+      "title": "Core Loop",
+      "content": "A centered neon base foundation block anchors the bottom of the screen. Each turn, a new rectangular block matching the current top width glides smoothly back and forth horizontally with a faint neon motion trail just above the stack. Tapping, clicking, or pressing Spacebar drops the block immediately onto the stack. Overlapping width locks in place while any overhanging edge is sliced off cleanly to tumble downward under gravity and fade away (+1 point on non-perfect drops, resetting currentStreak to 0). Aligning within 4 pixels triggers a Perfect Drop snap, ascending musical chime, pulsing Live Streak Pill below the score, and escalating Progressive Streak Bonus points: +1 at streaks 1-2, +2 at streaks 3-4 ('PERFECT x3! +2'), +3 during Fever Mode at streaks 5-9 ('FEVER x5! +3', golden border pulse, and 5-streak block widening), and +5 during Supernova at streaks 10+ ('SUPERNOVA x10! +5' with a bright screen border flash). Missing the top block entirely transitions to Game Over (displaying Score, Best Score, and localStorage-saved Best Streak), invokes modular onGameOver(finalScore, bestScore), and offers a once-per-run glowing 'CONTINUE (1x)' revive via modular triggerRevive() alongside 'PLAY AGAIN'.",
+      "summary": "Slide, drop, chain escalating Perfect/Fever/Supernova streaks, climb past milestones, or use a once-per-run Continue."
+    },
+    {
+      "title": "Core Mechanics",
+      "content": "1. Clean Overhang Slicing: On non-perfect drops, compute exact horizontal intersection [overlapLeft, overlapRight]. The locked block trims to that exact width (+1 point), resets currentStreak to 0 (smoothly fading out the Live Streak Pill and Fever/Supernova border), and spawns the severed overhang as gravity debris. 2. Progressive Streak Bonus (<= 4px Tolerance): Consecutive Perfect Drops increment currentStreak and update persistent bestStreak: Streak 1-2 awards +1 pt ('PERFECT!'); Streak 3-4 awards +2 pts ('PERFECT x3! +2'); Streak 5-9 enters FEVER MODE awarding +3 pts ('FEVER x5! +3') with a pulsing golden viewport border and 5-streak block widening; Streak 10+ enters SUPERNOVA awarding +5 pts ('SUPERNOVA x10! +5') with a bright screen border flash and radiant border pulse. 3. Live Streak Pill UI: Whenever currentStreak >= 2, a sleek compact pill badge ('🔥 STREAK xN') displays directly beneath the main score, pulses on every perfect placement, upgrades its neon glow across tiers, and smoothly fades out on reset. 4. Second Chance Continue (1x per run): On Game Over, if unused in the current run, a glowing 'CONTINUE (1x)' button above 'PLAY AGAIN' invokes modular triggerRevive() to restore a comfortable block width and resume seamlessly. 5. Escalating Glide Speed: Horizontal velocity increases smoothly with tower height up to a fair ceiling, alternating spawn side each layer.",
+      "summary": "Precision slicing, 4px Perfect snaps, Progressive Streak Bonus (+1/+2/+3/+5), Fever & Supernova tiers, and Continue revive."
+    },
+    {
+      "title": "Movement & Scrolling Alignment",
+      "content": "Scrolling Axis: Vertical (down-to-up tower construction). Asset Orientation Baseline: Side-profile view; all stacked blocks, base pedestal, and UI ornaments align orthogonally to the vertical tower axis with downward gravity for sliced debris. Player Controls & Action Mappings: Named actions 'drop_block' (Spacebar / PointerDown on canvas / Enter), 'toggle_mute' (M key / top-right button), and 'restart_game' (Play Again button / Spacebar / Enter on Game Over). Movement Physics Dynamics: Active block translates at constant horizontal speed with crisp wall bounce reversals across a wide symmetric travel span around the tower center; sliced overhang fragments accelerate downward under gravity (vy += g * dt) with gentle horizontal impulse and opacity decay. Camera Behavior & Windowing: Smooth exponential-lerp vertical camera tracking keeps the active top block positioned comfortably around the lower-middle of the viewport (~60-65% screen height), revealing the gleaming gradient tower rising below.",
+      "summary": "Vertical upward camera tracking with horizontal back-and-forth block oscillation."
+    },
+    {
+      "title": "Visual Hierarchy & Layering",
+      "content": "Layer Separation: The full-bleed background canvas renders a smooth, low-contrast dark atmospheric vertical gradient with subtle depth gridlines, glowing horizontal altitude milestone lines every 10 blocks (10M, 20M, 30M, 50M...) that flash when crossed, and subtle twinkling parallax stars that gradually fade in as the tower climbs above 15 blocks. The Playfield Layer renders high-contrast luminous rectangular blocks with crisp bright top highlights, subtle inner bevel gradients, soft outer neon bloom, and a faint, sleek neon motion trail behind the active sliding block. Dynamic Palette Progression: Smoothly interpolate dark ambient background tones and luminous block colors through deep indigo -> electric cyan -> vivid magenta -> sunset orange -> radiant gold, accented by a pulsing golden border during Fever Mode (5-9) and a bright radiant screen border flash during Supernova (10+). HUD Overlay Integration: Large minimalist centered Score typography, a compact pulsing Live Streak Pill ('🔥 STREAK xN') directly below the score when currentStreak >= 2, a compact Best Score crown badge, and a pointer-isolated top-right mute toggle.",
+      "summary": "Dark gradient backdrop with altitude milestones, twinkling stars, luminous blocks, neon trails, and Live Streak Pill HUD."
+    },
+    {
+      "title": "Audio Architecture",
+      "content": "All sound effects and ambient synth textures are 100% self-contained and synthesized in real time via the Web Audio API with zero external audio URLs and automatic AudioContext unlock on first user interaction: 1. Normal Drop Thud: Warm filtered low-mid sine/triangle percussive punch with brief pitch drop. 2. Perfect Drop Harmonic Chime: Shimmering dual-oscillator bell/glass chord whose fundamental pitch climbs smoothly up a major pentatonic / Lydian scale with each consecutive perfect drop, adding an extra sparkle overtone on 5-streak and 10+ Supernova milestones. 3. Overhang Slice Accent: Subtle crisp high-pass air-slice tick paired with the thud. 4. Game Over Bass Fade: Resonant low sub-bass downward sweep fading smoothly to silence. 5. Ambient Synth Pad: Gentle self-contained procedural synth drone. Audio automatically suspends/mutes when the browser tab is hidden or loses focus and restores cleanly upon return, respecting the pointer-isolated top-right mute toggle saved via safe storage.",
+      "summary": "100% self-contained procedural Web Audio API SFX and ambient synth pad with automatic tab-visibility mute/resume."
+    },
+    {
+      "title": "Fairness Tools",
+      "content": "1. Forgiving 4px Perfect Window: Alignments within 4 CSS/logical pixels snap cleanly with zero width penalty. 2. Crisp Edge Highlighting: Luminous bright rim borders on the active block and top tower block make sub-pixel alignment immediately legible at high speeds. 3. 5-Streak Recovery: Chaining 5 perfect drops widens narrowed blocks back toward base width, rewarding mastery. 4. Safe Input Isolation: Tapping the top-right mute button strictly stops propagation so players never accidentally drop a block when toggling sound.",
+      "summary": "Generous 4px perfect snap tolerance, streak recovery widening, and clear edge contrast."
+    },
+    {
+      "title": "Juice & Game Feel",
+      "content": "1. Anticipation/Input Juice: Faint, sleek multi-step neon motion trail behind the horizontally gliding block for instant speed readability, plus responsive glow and pulse on Start, Continue (1x), and Play Again controls. 2. State Change Juice: Continuous altitude hue transitions, glowing 10-block milestone line crossing flashes, twinkling sky stars emerging above 15 blocks, pulsing Live Streak Pill below the score with smooth fade-out on reset, pulsing golden viewport border during Fever Mode (5-9), bright screen border flash during Supernova (10+), and crisp tiered floating popups ('PERFECT!', 'PERFECT x3! +2', 'FEVER x5! +3', 'SUPERNOVA x10! +5'). 3. Impact/Resolution Juice: Pure white flash pulse + expanding outline shockwave on perfect landings, subtle directional micro screen shake, celebratory revive pulse/chime on triggerRevive(), clean tumbling sliced overhang shards, and a smooth camera pull-back zoom-out overview on Game Over.",
+      "summary": "Sleek motion trails, tiered Perfect/Fever/Supernova popups, pulsing streak pill, border flashes, and clean slicing physics."
+    },
+    {
+      "title": "Social Mechanics & Audience",
+      "content": "Designed for casual and competitive arcade players who enjoy clean geometric aesthetics, quick 30-second to 3-minute sessions, and chasing personal best streaks across desktop and mobile devices.",
+      "summary": "Accessible minimalist reflex arcade experience designed for quick pick-up-and-play sessions."
+    },
+    {
+      "title": "Accessibility",
+      "content": "Strong luminance contrast separates blocks from the dark backdrop regardless of current hue phase. All audio feedback (perfect streak pitch climbs, normal drops, game over) is paired with unmistakable visual flashes, glow rings, and floating indicators. Supports mouse click, Spacebar, touch tap, and gamepad confirm equally.",
+      "summary": "High-contrast luminous borders, audio-visual parity, and universal single-action inputs."
+    },
+    {
+      "title": "Structural Integrity",
+      "content": "Flow: Clean Start Overlay ('NEON STACK' minimal title + pulsing 'TAP TO PLAY' prompt) -> Active Gameplay (with automatic visibilitychange/blur pause and audio mute, resuming cleanly via a minimalist 'PAUSED' prompt upon return) -> Game Over Overlay (Score, Best Score with 'NEW BEST' highlight, Best Streak, and clearly prominent 'PLAY AGAIN' button alongside the once-per-run glowing 'CONTINUE (1x)' button at equal or larger prominence). All localStorage reads and writes (Best Score, Best Streak, audio mute preference) are wrapped in safe try/catch helpers with an in-memory Map fallback so Incognito/private browsing never crashes. All fonts (system geometric sans-serif stack), icons (inline cyberpunk-neon SVGs), and audio (procedural Web Audio) are 100% self-contained with zero external URLs. Modular onGameOver(finalScore, bestScore) and triggerRevive() lifecycle callbacks remain cleanly exposed.",
+      "summary": "Self-contained overlays, safe try/catch storage fallback, auto-pause on tab blur, prominent Play Again, and modular hooks."
+    }
+  ]
+}

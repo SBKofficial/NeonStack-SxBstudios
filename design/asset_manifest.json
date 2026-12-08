@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sound_off_icon",
+    "name": "Sound Off Icon",
+    "art_style": "cyberpunk-neon",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Sound Off Icon",
+    "aspect_ratio": "1:1",
+    "usage": "Displayed inside the top-right corner audio toggle button when game audio is muted.",
+    "chroma_key": true,
+    "prompt": "A sleek minimalist geometric muted speaker icon made of crisp luminous soft-magenta and cool-indigo neon linework, compact trapezoidal speaker cone crossed cleanly by a sharp diagonal slash line, clean modern HUD glyph with subtle neon glow, centered with generous empty margin space around the silhouette, Side-profile view.",
+    "actions": null,
+    "resolution": null
+  },
+  {
+    "id": "sound_on_icon",
+    "name": "Sound On Icon",
+    "art_style": "cyberpunk-neon",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Sound On Icon",
+    "aspect_ratio": "1:1",
+    "usage": "Displayed inside the top-right corner audio toggle button when game audio is unmuted.",
+    "chroma_key": true,
+    "prompt": "A sleek minimalist geometric speaker icon made of crisp luminous electric-cyan neon linework, compact trapezoidal speaker cone on the left paired with two symmetrical curved sound wave arcs on the right, clean modern HUD glyph with subtle cyan glow, centered with generous empty margin space around the silhouette, Side-profile view.",
+    "actions": null,
+    "resolution": null
+  },
+  {
+    "id": "crown_best_icon",
+    "name": "Best Score Crown Icon",
+    "art_style": "cyberpunk-neon",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Best Score Crown Icon",
+    "aspect_ratio": "1:1",
+    "usage": "Displayed beside the persistent localStorage Best Score indicator in the top HUD and Game Over overlay.",
+    "chroma_key": true,
+    "prompt": "A compact, wide-based geometric three-pointed crown emblem with perfect bilateral symmetry, crafted from sleek luminous sunset-gold and bright-amber neon vector lines with crisp angular peaks and a slender horizontal base bar, clean minimalist arcade trophy icon centered with generous empty margin space around it, Side-profile view.",
+    "actions": null,
+    "resolution": null
+  },
+  {
+    "id": "perfect_star_burst",
+    "name": "Perfect Streak Flare",
+    "art_style": "cyberpunk-neon",
+    "category": null,
+    "media_type": "image_other",
+    "description": "Perfect Streak Flare",
+    "aspect_ratio": "1:1",
+    "usage": "Rendered as celebratory visual sparkles on Perfect Drop landings and 5-streak block-widening milestone flashes.",
+    "chroma_key": true,
+    "prompt": "A sharp, minimalist four-pointed geometric diamond starburst flare with perfect bilateral symmetry, brilliant white-hot core tapering smoothly into four slender elongated electric-cyan and violet-edged light rays, crisp sleek vector glow ornament centered with generous empty margin space around it, Side-profile view.",
+    "actions": null,
+    "resolution": null
+  },
+  {
+    "id": "bgm_neon_ambient",
+    "name": "Minimalist Neon Ambient Loop",
+    "art_style": "cyberpunk-neon",
+    "category": null,
+    "media_type": "music",
+    "description": "Minimalist Neon Ambient Loop",
+    "aspect_ratio": "1:1",
+    "usage": "Subtle optional ambient soundtrack looping seamlessly during gameplay, controlled together with procedural Web Audio SFX via the top-right mute toggle.",
+    "chroma_key": false,
+    "prompt": "96 BPM, sleek minimalist ambient synthwave, warm atmospheric analog synthesizer pads, understated deep pulsing sub-bass, delicate crystalline high arpeggio accents, dreamy uplifting C major pentatonic tonality, calm hypnotic arcade flow state, strictly instrumental, seamless circular loop",
+    "actions": null,
+    "resolution": null
+  }
+]
