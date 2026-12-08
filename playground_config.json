@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "initialBlockWidth",
+      "type": "number",
+      "label": "Base Block Width",
+      "default": 280,
+      "min": 160,
+      "max": 420,
+      "step": 10
+    },
+    {
+      "name": "baseSlideSpeed",
+      "type": "number",
+      "label": "Base Glide Speed",
+      "default": 270,
+      "min": 140,
+      "max": 440,
+      "step": 10
+    },
+    {
+      "name": "speedIncrementPerLayer",
+      "type": "number",
+      "label": "Speed Gain Per Layer",
+      "default": 8,
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "name": "maxSlideSpeed",
+      "type": "number",
+      "label": "Max Glide Speed",
+      "default": 640,
+      "min": 400,
+      "max": 900,
+      "step": 20
+    },
+    {
+      "name": "perfectTolerancePx",
+      "type": "number",
+      "label": "Perfect Snap Window (px)",
+      "default": 4,
+      "min": 2,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "name": "streakWidenInterval",
+      "type": "number",
+      "label": "Perfect Streak Widen Goal",
+      "default": 5,
+      "min": 3,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "name": "streakWidenAmountPx",
+      "type": "number",
+      "label": "Streak Width Bonus (px)",
+      "default": 24,
+      "min": 8,
+      "max": 48,
+      "step": 4
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.2,
+      "min": 0,
+      "max": 1,
+      "step": 0.1
+    }
+  ],
+  "values": {
+    "initialBlockWidth": 280,
+    "baseSlideSpeed": 270,
+    "speedIncrementPerLayer": 8,
+    "maxSlideSpeed": 640,
+    "perfectTolerancePx": 4,
+    "streakWidenInterval": 5,
+    "streakWidenAmountPx": 24,
+    "defaultMusicVolume": 0.2
+  }
+}
