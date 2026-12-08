@@ -1,5 +1,6 @@
 // tslint:disable
 /* eslint-disable */
+import {Analytics} from '@vercel/analytics/react';
 import {
   HelpCircle,
   Home,
@@ -3957,6 +3958,7 @@ export default function App({onGameOver, onRevive}: AppProps = {}) {
           </div>
         </MenuOverlay>
       )}
+      <Analytics />
     </div>
   );
 }
